@@ -1,0 +1,3 @@
+"use strict";
+function reorder(input){let seen=new Set();return input.split(/\r?\n/).filter(x=>x.trim()).map((line,i)=>{let a=line.split("|").map(x=>x.trim());if(a.length!==8||!a[0]||!a[1]||a.slice(2).some(x=>!x||!Number.isFinite(Number(x))||Number(x)<0||Number(x)>1e8))throw Error("Invalid record at line "+(i+1));if(seen.has(a[0]))throw Error("Duplicate SKU: "+a[0]);seen.add(a[0]);let [d,l,s,h,o,r]=a.slice(2).map(Number);let point=Math.ceil(d*l+s),position=h+o,target=Math.ceil(d*(l+r)+s),order=position<=point?Math.max(0,Math.ceil(target-position)):0;return {sku:a[0],item:a[1],point,position,target,order};}).sort((a,b)=>b.order-a.order||a.sku.localeCompare(b.sku));}
+if(typeof module!=="undefined"&&module.exports)module.exports={reorder};
